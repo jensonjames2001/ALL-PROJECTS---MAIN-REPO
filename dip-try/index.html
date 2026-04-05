@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dip Try — The smart automotive service platform connecting car owners with professional mechanics." />
+  <title>Dip Try — Automotive Service Platform</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body class="landing-body">
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- ===== LANDING HERO ===== -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-bg-circle hero-bg-circle--1"></div>
+      <div class="hero-bg-circle hero-bg-circle--2"></div>
+      <div class="hero-bg-circle hero-bg-circle--3"></div>
+    </div>
+
+    <nav class="hero-nav">
+      <div class="hero-logo">
+        <span class="hero-logo-mark">D</span>
+        <span class="hero-logo-text">Dip<span>Try</span></span>
+      </div>
+      <div class="hero-nav-links hide-mobile">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <button class="btn btn-outline btn-sm" id="hero-login-btn">Sign In</button>
+    </nav>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="badge badge-primary badge-dot">New</span>
+        <span class="text-sm text-muted">Transparent automotive services in your pocket</span>
+      </div>
+      <h1 class="hero-title">
+        Your Car Deserves<br/>
+        <span class="hero-title-accent">Expert Care</span>
+      </h1>
+      <p class="hero-subtitle">
+        Connect with verified mechanics for body repairs, mechanical diagnostics,
+        and used car inspections. Get transparent estimates, track your job live,
+        and pay with confidence.
+      </p>
+      <div class="hero-cta-group">
+        <button class="btn btn-primary btn-lg" onclick="openAuth('customer')">
+          🚗 I Need a Service
+        </button>
+        <button class="btn btn-secondary btn-lg" onclick="openAuth('mechanic')">
+          🔧 I'm a Mechanic
+        </button>
+      </div>
+      <div class="hero-trust-bar">
+        <div class="trust-item"><span class="trust-num">2,400+</span><span class="trust-label">Verified Mechanics</span></div>
+        <div class="trust-divider"></div>
+        <div class="trust-item"><span class="trust-num">18,000+</span><span class="trust-label">Jobs Completed</span></div>
+        <div class="trust-divider"></div>
+        <div class="trust-item"><span class="trust-num">4.9★</span><span class="trust-label">Average Rating</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES SECTION ===== -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <p class="section-eyebrow">Services</p>
+        <h2 class="section-title">Everything Your Car Needs</h2>
+        <p class="section-subtitle">Three core services covering all your automotive needs — fully transparent, always professional.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(230,57,70,.1);">🚘</div>
+          <h3 class="feature-title">Body Repair</h3>
+          <p class="feature-desc">Upload damage photos, receive competing estimates from local mechanics, and book the right professional for the job.</p>
+          <ul class="feature-list">
+            <li>✓ Photo damage assessment</li>
+            <li>✓ Multiple mechanic estimates</li>
+            <li>✓ Real-time job tracking</li>
+          </ul>
+        </div>
+        <div class="feature-card featured">
+          <div class="feature-badge">Most Popular</div>
+          <div class="feature-icon" style="background: rgba(69,123,157,.1);">🔩</div>
+          <h3 class="feature-title">Mechanical Diagnosis</h3>
+          <p class="feature-desc">Full OBD2 diagnostic scan with comprehensive fault reporting, parts & labor estimates, all presented in plain English.</p>
+          <ul class="feature-list">
+            <li>✓ OBD2 error code analysis</li>
+            <li>✓ Detailed fault findings</li>
+            <li>✓ Approve/reject estimates</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(45,198,83,.1);">🔍</div>
+          <h3 class="feature-title">Used Car Inspection</h3>
+          <p class="feature-desc">Buying a used car? Send a professional inspector to evaluate the vehicle with our 20-point checklist — before you commit.</p>
+          <ul class="feature-list">
+            <li>✓ 20-point condition report</li>
+            <li>✓ Photo & video evidence</li>
+            <li>✓ Detailed inspector opinion</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section id="how-it-works" class="how-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <p class="section-eyebrow">Process</p>
+        <h2 class="section-title">How It Works</h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-step">
+          <div class="how-step-num">01</div>
+          <h3>Submit Your Request</h3>
+          <p>Describe your issue, upload photos, and specify your location.</p>
+        </div>
+        <div class="how-connector"></div>
+        <div class="how-step">
+          <div class="how-step-num">02</div>
+          <h3>Receive Estimates</h3>
+          <p>Verified mechanics review and submit competitive estimates.</p>
+        </div>
+        <div class="how-connector"></div>
+        <div class="how-step">
+          <div class="how-step-num">03</div>
+          <h3>Approve & Pay</h3>
+          <p>Select your preferred mechanic, pay securely, and track the job live.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AUTH MODAL ===== -->
+  <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal auth-modal" style="max-width: 480px;">
+
+      <!-- Role Toggle Header -->
+      <div class="auth-role-toggle">
+        <button class="auth-role-btn active" id="role-customer-btn" onclick="switchRole('customer')">
+          🚗 Customer
+        </button>
+        <button class="auth-role-btn" id="role-mechanic-btn" onclick="switchRole('mechanic')">
+          🔧 Mechanic
+        </button>
+      </div>
+
+      <!-- Tab Toggle: Login / Register -->
+      <div class="auth-tab-bar">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Create Account</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div class="auth-form-wrap" id="login-form-wrap">
+        <div class="modal-body">
+          <p class="auth-welcome-text" id="auth-welcome">Welcome back! Sign in to your customer account.</p>
+          <form id="login-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="login-email">Email Address <span class="required">*</span></label>
+              <input class="form-control" type="email" id="login-email" placeholder="you@example.com" autocomplete="email" />
+              <span class="form-error">Please enter a valid email address.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="login-password">Password <span class="required">*</span></label>
+              <div class="input-password-wrap">
+                <input class="form-control" type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" />
+                <button type="button" class="password-toggle" onclick="togglePassword('login-password', this)">👁</button>
+              </div>
+              <span class="form-error">Password must be at least 6 characters.</span>
+            </div>
+            <div class="flex justify-between items-center mt-2 mb-4">
+              <label class="check-group">
+                <input type="checkbox" id="remember-me" />
+                Remember me
+              </label>
+              <a href="#" class="text-sm">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full btn-lg" id="login-submit-btn">Sign In</button>
+          </form>
+
+          <div class="divider-text">or continue with</div>
+
+          <div class="social-auth">
+            <button class="btn btn-ghost social-btn" onclick="mockSocialAuth('google')">
+              <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" width="18" />
+              Google
+            </button>
+            <button class="btn btn-ghost social-btn" onclick="mockSocialAuth('apple')">
+              🍎 Apple
+            </button>
+          </div>
+
+          <!-- Demo Credentials Helper -->
+          <div class="demo-creds">
+            <p class="demo-creds-title">🧪 Demo Accounts</p>
+            <div id="demo-creds-list" class="demo-creds-grid">
+              <!-- populated by JS based on role -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div class="auth-form-wrap hidden" id="register-form-wrap">
+        <div class="modal-body">
+          <p class="auth-welcome-text">Create your account to get started.</p>
+          <form id="register-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="reg-firstname">First Name <span class="required">*</span></label>
+                <input class="form-control" type="text" id="reg-firstname" placeholder="John" autocomplete="given-name" />
+                <span class="form-error">Required</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-lastname">Last Name <span class="required">*</span></label>
+                <input class="form-control" type="text" id="reg-lastname" placeholder="Smith" autocomplete="family-name" />
+                <span class="form-error">Required</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-email">Email Address <span class="required">*</span></label>
+              <input class="form-control" type="email" id="reg-email" placeholder="you@example.com" autocomplete="email" />
+              <span class="form-error">Please enter a valid email.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-phone">Phone Number</label>
+              <input class="form-control" type="tel" id="reg-phone" placeholder="+1 (555) 000-0000" autocomplete="tel" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-password">Password <span class="required">*</span></label>
+              <div class="input-password-wrap">
+                <input class="form-control" type="password" id="reg-password" placeholder="Min. 8 characters" autocomplete="new-password" />
+                <button type="button" class="password-toggle" onclick="togglePassword('reg-password', this)">👁</button>
+              </div>
+              <div class="password-strength" id="pass-strength-bar">
+                <div class="pass-strength-track"><div class="pass-strength-fill" id="pass-fill"></div></div>
+                <span class="pass-strength-label" id="pass-label">Strength</span>
+              </div>
+              <span class="form-error">Password must be at least 8 characters.</span>
+            </div>
+
+            <!-- Mechanic-specific fields (hidden for customers) -->
+            <div id="mechanic-extra-fields" class="hidden">
+              <div class="form-group">
+                <label class="form-label" for="reg-cert">Mechanic Certification Number <span class="required">*</span></label>
+                <input class="form-control" type="text" id="reg-cert" placeholder="e.g. ASE-123456" />
+                <span class="form-hint">Used to verify your professional credentials.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-speciality">Primary Speciality</label>
+                <select class="form-control" id="reg-speciality">
+                  <option value="">Select speciality…</option>
+                  <option>General Mechanic</option>
+                  <option>Body Repair Specialist</option>
+                  <option>Electrical / Diagnostics</option>
+                  <option>Engine Specialist</option>
+                  <option>Transmission Specialist</option>
+                  <option>Used Car Inspector</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="check-group mb-4">
+              <input type="checkbox" id="reg-terms" required />
+              <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+            </label>
+            <button type="submit" class="btn btn-primary btn-full btn-lg" id="register-submit-btn">Create Account</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Close button -->
+      <button class="modal-close auth-close" onclick="closeAuth()" aria-label="Close">✕</button>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    /* Landing page specific initialisation */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Hero login button
+      document.getElementById('hero-login-btn').addEventListener('click', () => openAuth('customer'));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dip Try — Customer Portal</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <!-- ===== TOAST ===== -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- ===== SIDEBAR OVERLAY ===== -->
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+  <!-- ===== APP SHELL ===== -->
+  <div class="app-shell">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+      <a class="sidebar-logo" href="index.html">
+        <div class="sidebar-logo-mark">D</div>
+        <span class="sidebar-logo-text">Dip<span>Try</span></span>
+      </a>
+
+      <div class="sidebar-user">
+        <div class="sidebar-user-info">
+          <div class="sidebar-avatar" id="sidebar-avatar">A</div>
+          <div>
+            <div class="sidebar-user-name" id="sidebar-user-name">Loading…</div>
+            <div class="sidebar-user-role">Customer Account</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Dashboard</span>
+        <button class="sidebar-nav-item active" data-section="overview" onclick="navigateTo('overview', this)">
+          <span class="sidebar-nav-icon">🏠</span>
+          Overview
+        </button>
+
+        <span class="sidebar-section-label">Services</span>
+        <button class="sidebar-nav-item" data-section="body-repair" onclick="navigateTo('body-repair', this)">
+          <span class="sidebar-nav-icon">🚘</span>
+          Body Repair
+          <span class="sidebar-nav-badge" id="badge-body">0</span>
+        </button>
+        <button class="sidebar-nav-item" data-section="mech-repair" onclick="navigateTo('mech-repair', this)">
+          <span class="sidebar-nav-icon">🔩</span>
+          Mechanical Repair
+          <span class="sidebar-nav-badge" id="badge-mech">0</span>
+        </button>
+        <button class="sidebar-nav-item" data-section="inspection" onclick="navigateTo('inspection', this)">
+          <span class="sidebar-nav-icon">🔍</span>
+          Used Car Inspection
+          <span class="sidebar-nav-badge" id="badge-insp">0</span>
+        </button>
+
+        <span class="sidebar-section-label">Account</span>
+        <button class="sidebar-nav-item" data-section="profile" onclick="navigateTo('profile', this)">
+          <span class="sidebar-nav-icon">👤</span>
+          My Profile
+        </button>
+        <button class="sidebar-nav-item" data-section="notifications" onclick="navigateTo('notifications', this)">
+          <span class="sidebar-nav-icon">🔔</span>
+          Notifications
+          <span class="sidebar-nav-badge" id="badge-notif">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-nav-item" onclick="logout()">
+          <span class="sidebar-nav-icon">🚪</span>
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar" role="banner">
+      <button class="topbar-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">☰</button>
+      <div class="topbar-title" id="topbar-title">Overview</div>
+      <div class="topbar-search hide-mobile">
+        <span class="topbar-search-icon">🔍</span>
+        <input type="search" placeholder="Search jobs, plates…" id="global-search" oninput="globalSearch(this.value)" />
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" onclick="navigateTo('notifications')" title="Notifications" aria-label="Notifications">
+          🔔
+          <span class="topbar-badge hidden" id="topbar-notif-badge">0</span>
+        </button>
+        <button class="topbar-btn" onclick="navigateTo('profile')" title="Profile" aria-label="Profile">
+          👤
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content" id="main-content" role="main">
+
+      <!-- ==================== OVERVIEW ==================== -->
+      <section class="page-section active" id="section-overview">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header-title" id="greeting-title">Good morning! 👋</h1>
+            <p class="page-header-subtitle">Here's a summary of your active service requests.</p>
+          </div>
+          <div class="page-header-actions">
+            <button class="btn btn-primary" onclick="openNewRequestMenu()">+ New Request</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon red">🚘</div>
+            <div class="stat-body">
+              <div class="stat-value" id="stat-body-count">0</div>
+              <div class="stat-label">Body Repairs</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon blue">🔩</div>
+            <div class="stat-body">
+              <div class="stat-value" id="stat-mech-count">0</div>
+              <div class="stat-label">Diagnostics</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">🔍</div>
+            <div class="stat-body">
+              <div class="stat-value" id="stat-insp-count">0</div>
+              <div class="stat-label">Inspections</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">⏳</div>
+            <div class="stat-body">
+              <div class="stat-value" id="stat-pending-count">0</div>
+              <div class="stat-label">Pending Actions</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Service Cards -->
+        <div class="section-subheader">
+          <h2>Quick Actions</h2>
+        </div>
+        <div class="quick-service-grid">
+          <div class="quick-service-card" onclick="navigateTo('body-repair'); setTimeout(() => openBodyRepairForm(), 300)">
+            <div class="quick-service-icon" style="background: rgba(230,57,70,.1);">🚘</div>
+            <div>
+              <div class="quick-service-title">Body Repair Request</div>
+              <div class="quick-service-desc">Upload damage photos & get estimates</div>
+            </div>
+            <span class="quick-service-arrow">→</span>
+          </div>
+          <div class="quick-service-card" onclick="navigateTo('mech-repair'); setTimeout(() => openMechRepairForm(), 300)">
+            <div class="quick-service-icon" style="background: rgba(69,123,157,.1);">🔩</div>
+            <div>
+              <div class="quick-service-title">Mechanical Diagnostic</div>
+              <div class="quick-service-desc">Book a diagnostic scan for your car</div>
+            </div>
+            <span class="quick-service-arrow">→</span>
+          </div>
+          <div class="quick-service-card" onclick="navigateTo('inspection'); setTimeout(() => openInspectionForm(), 300)">
+            <div class="quick-service-icon" style="background: rgba(45,198,83,.1);">🔍</div>
+            <div>
+              <div class="quick-service-title">Used Car Inspection</div>
+              <div class="quick-service-desc">Inspect a used car before buying</div>
+            </div>
+            <span class="quick-service-arrow">→</span>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="section-subheader mt-8">
+          <h2>Recent Activity</h2>
+        </div>
+        <div id="recent-activity-list"></div>
+      </section>
+
+      <!-- ==================== BODY REPAIR ==================== -->
+      <section class="page-section" id="section-body-repair">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header-title">Body Repair</h1>
+            <p class="page-header-subtitle">Submit and manage your body repair requests.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openBodyRepairForm()">+ New Request</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchBodyRepairTab('active', this)">
+            Active <span class="tab-count" id="br-active-count">0</span>
+          </button>
+          <button class="tab-btn" onclick="switchBodyRepairTab('completed', this)">
+            Completed <span class="tab-count" id="br-completed-count">0</span>
+          </button>
+        </div>
+
+        <div id="body-repair-list"></div>
+      </section>
+
+      <!-- ==================== MECH REPAIR ==================== -->
+      <section class="page-section" id="section-mech-repair">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header-title">Mechanical Repair</h1>
+            <p class="page-header-subtitle">Diagnostic reports and repair estimates.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openMechRepairForm()">+ Book Diagnostic</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchMechRepairTab('active', this)">
+            Active <span class="tab-count" id="mr-active-count">0</span>
+          </button>
+          <button class="tab-btn" onclick="switchMechRepairTab('completed', this)">
+            Completed <span class="tab-count" id="mr-completed-count">0</span>
+          </button>
+        </div>
+
+        <div id="mech-repair-list"></div>
+      </section>
+
+      <!-- ==================== INSPECTION ==================== -->
+      <section class="page-section" id="section-inspection">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header-title">Used Car Inspection</h1>
+            <p class="page-header-subtitle">Book a professional inspection before buying.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openInspectionForm()">+ Book Inspection</button>
+        </div>
+
+        <div id="inspection-list"></div>
+      </section>
+
+      <!-- ==================== PROFILE ==================== -->
+      <section class="page-section" id="section-profile">
+        <div class="page-header">
+          <h1 class="page-header-title">My Profile</h1>
+        </div>
+        <div class="profile-layout">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="text-lg font-bold">Personal Information</h2>
+              <button class="btn btn-outline btn-sm" onclick="editProfile()">Edit</button>
+            </div>
+            <div class="card-body" id="profile-info-display"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2 class="text-lg font-bold">Account Security</h2></div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="form-label">Change Password</label>
+                <button class="btn btn-outline btn-sm" onclick="showToast('Password change email sent!', 'success')">Send Reset Link</button>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Notifications</label>
+                <label class="check-group">
+                  <input type="checkbox" checked id="pref-email-notif" />
+                  Email notifications for job updates
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== NOTIFICATIONS ==================== -->
+      <section class="page-section" id="section-notifications">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header-title">Notifications</h1>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="markAllNotifRead()">Mark all read</button>
+        </div>
+        <div id="notifications-list"></div>
+      </section>
+
+    </main>
+  </div><!-- /app-shell -->
+
+  <!-- ===== MOBILE BOTTOM NAV ===== -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <div class="bottom-nav-inner">
+      <button class="bottom-nav-item active" data-section="overview" onclick="navigateTo('overview', this)">
+        <span class="bottom-nav-icon">🏠</span>
+        Home
+      </button>
+      <button class="bottom-nav-item" data-section="body-repair" onclick="navigateTo('body-repair', this)">
+        <span class="bottom-nav-icon">🚘</span>
+        Body
+      </button>
+      <button class="bottom-nav-item" data-section="mech-repair" onclick="navigateTo('mech-repair', this)">
+        <span class="bottom-nav-icon">🔩</span>
+        Mech
+      </button>
+      <button class="bottom-nav-item" data-section="inspection" onclick="navigateTo('inspection', this)">
+        <span class="bottom-nav-icon">🔍</span>
+        Inspect
+      </button>
+      <button class="bottom-nav-item" data-section="notifications" onclick="navigateTo('notifications', this)">
+        <span class="bottom-nav-icon">🔔</span>
+        Alerts
+        <span class="bottom-nav-badge hidden" id="mobile-notif-badge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================
+       MODALS
+       =================================================== -->
+
+  <!-- ---- Body Repair Form Modal ---- -->
+  <div class="modal-backdrop" id="body-repair-modal">
+    <div class="modal" style="max-width: 620px;">
+      <div class="modal-header">
+        <h2 class="modal-title">🚘 New Body Repair Request</h2>
+        <button class="modal-close" onclick="closeModal('body-repair-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="body-repair-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Vehicle Make <span class="required">*</span></label>
+              <input class="form-control" type="text" id="br-make" placeholder="e.g. Toyota" />
+              <span class="form-error">Required</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Vehicle Model <span class="required">*</span></label>
+              <input class="form-control" type="text" id="br-model" placeholder="e.g. Camry" />
+              <span class="form-error">Required</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Year <span class="required">*</span></label>
+              <input class="form-control" type="number" id="br-year" placeholder="e.g. 2020" min="1990" max="2026" />
+              <span class="form-error">Enter a valid year</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Colour</label>
+              <input class="form-control" type="text" id="br-colour" placeholder="e.g. Silver" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Damage Type <span class="required">*</span></label>
+            <select class="form-control" id="br-damage-type">
+              <option value="">Select damage type…</option>
+              <option>Dent / Collision Damage</option>
+              <option>Scratch / Paint Damage</option>
+              <option>Bumper Damage</option>
+              <option>Panel Replacement</option>
+              <option>Window / Glass Damage</option>
+              <option>Full Body Respray</option>
+              <option>Other</option>
+            </select>
+            <span class="form-error">Required</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description of Damage <span class="required">*</span></label>
+            <textarea class="form-control" id="br-description" placeholder="Describe the damage in detail — location on the car, severity, any additional context…" rows="4"></textarea>
+            <span class="form-error">Please describe the damage</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Upload Damage Photos</label>
+            <div class="upload-zone" id="br-upload-zone">
+              <input type="file" id="br-photos" accept="image/*" multiple />
+              <span class="upload-zone-icon">📷</span>
+              <p class="upload-zone-text">Drag & drop or tap to add photos</p>
+              <p class="upload-zone-sub">JPG, PNG up to 10MB each — at least 2 photos recommended</p>
+            </div>
+            <div class="upload-preview-grid" id="br-preview-grid"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your Location</label>
+            <input class="form-control" type="text" id="br-location" placeholder="City, Suburb or full address" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Urgency</label>
+            <div class="urgency-select">
+              <button type="button" class="urgency-btn active" data-urgency="flexible" onclick="setUrgency(this, 'flexible')">🕐 Flexible</button>
+              <button type="button" class="urgency-btn" data-urgency="within_week" onclick="setUrgency(this, 'within_week')">📅 This Week</button>
+              <button type="button" class="urgency-btn" data-urgency="urgent" onclick="setUrgency(this, 'urgent')">🚨 Urgent</button>
+            </div>
+            <input type="hidden" id="br-urgency" value="flexible" />
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('body-repair-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="submitBodyRepair()">Submit Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- Mech Repair Form Modal ---- -->
+  <div class="modal-backdrop" id="mech-repair-modal">
+    <div class="modal" style="max-width: 600px;">
+      <div class="modal-header">
+        <h2 class="modal-title">🔩 Book Mechanical Diagnostic</h2>
+        <button class="modal-close" onclick="closeModal('mech-repair-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="mech-repair-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Vehicle Make <span class="required">*</span></label>
+              <input class="form-control" type="text" id="mr-make" placeholder="e.g. Honda" />
+              <span class="form-error">Required</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Vehicle Model <span class="required">*</span></label>
+              <input class="form-control" type="text" id="mr-model" placeholder="e.g. Accord" />
+              <span class="form-error">Required</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Year <span class="required">*</span></label>
+              <input class="form-control" type="number" id="mr-year" placeholder="e.g. 2019" min="1990" max="2026" />
+              <span class="form-error">Required</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mileage (km)</label>
+              <input class="form-control" type="number" id="mr-mileage" placeholder="e.g. 85000" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Warning Lights / Symptoms <span class="required">*</span></label>
+            <textarea class="form-control" id="mr-symptoms" placeholder="Describe what you're experiencing — warning lights, sounds, performance issues…" rows="4"></textarea>
+            <span class="form-error">Please describe your symptoms</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Known OBD2 Codes</label>
+            <input class="form-control" type="text" id="mr-codes" placeholder="e.g. P0300, P0171 (optional — mechanic will also scan)" />
+            <span class="form-hint">Enter codes separated by commas</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred Service Location</label>
+            <select class="form-control" id="mr-location-type">
+              <option value="workshop">🏠 Drop off at mechanic's workshop</option>
+              <option value="mobile">🚗 Mobile mechanic (comes to you)</option>
+              <option value="roadside">🚨 Roadside / Emergency</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Address</label>
+            <input class="form-control" type="text" id="mr-address" placeholder="Your address or preferred location" />
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('mech-repair-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="submitMechRepair()">Submit Diagnostic Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- Inspection Booking Flow Modal (multi-step) ---- -->
+  <div class="modal-backdrop" id="inspection-modal">
+    <div class="modal" style="max-width: 600px;">
+      <div class="modal-header">
+        <h2 class="modal-title">🔍 Book Used Car Inspection</h2>
+        <button class="modal-close" onclick="closeModal('inspection-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+
+        <!-- Step indicators -->
+        <div class="progress-steps" id="insp-steps">
+          <div class="step-item active" id="insp-step-1">
+            <div class="step-num">1</div>
+            <div class="step-label">Car Details</div>
+          </div>
+          <div class="step-item" id="insp-step-2">
+            <div class="step-num">2</div>
+            <div class="step-label">Payment</div>
+          </div>
+          <div class="step-item" id="insp-step-3">
+            <div class="step-num">✓</div>
+            <div class="step-label">Confirmed!</div>
+          </div>
+        </div>
+
+        <!-- STEP 1: Car Details -->
+        <div id="insp-form-step-1">
+          <form id="inspection-form" novalidate>
+            <div class="form-group">
+              <label class="form-label">Car Registration / License Plate <span class="required">*</span></label>
+              <input class="form-control" type="text" id="insp-reg" placeholder="e.g. ABC-1234" style="text-transform:uppercase;" />
+              <span class="form-error">Please enter the registration number</span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Car Make</label>
+                <input class="form-control" type="text" id="insp-make" placeholder="e.g. BMW" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Car Model / Year</label>
+                <input class="form-control" type="text" id="insp-model-year" placeholder="e.g. 3 Series 2018" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Inspection Location <span class="required">*</span></label>
+              <input class="form-control" type="text" id="insp-location" placeholder="Full address where the car is located" />
+              <span class="form-error">Location is required</span>
+              <span class="form-hint">This is where the mechanic will travel to inspect the car.</span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Preferred Date <span class="required">*</span></label>
+                <input class="form-control" type="date" id="insp-date" />
+                <span class="form-error">Required</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Preferred Time</label>
+                <select class="form-control" id="insp-time">
+                  <option>Morning (8am–12pm)</option>
+                  <option>Afternoon (12pm–4pm)</option>
+                  <option>Evening (4pm–7pm)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Contact Person at Location</label>
+              <input class="form-control" type="text" id="insp-contact" placeholder="Name of person the mechanic should contact" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Contact Phone</label>
+              <input class="form-control" type="tel" id="insp-contact-phone" placeholder="+1 (555) 000-0000" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Special Notes</label>
+              <textarea class="form-control" id="insp-notes" rows="2" placeholder="Any specific concerns or areas of focus…"></textarea>
+            </div>
+
+            <div class="insp-price-summary">
+              <div class="insp-price-row">
+                <span>Used Car Inspection</span>
+                <span>$149.00</span>
+              </div>
+              <div class="insp-price-row">
+                <span>Platform Fee</span>
+                <span>$0.00</span>
+              </div>
+              <div class="insp-price-row total">
+                <span>Total Due</span>
+                <span>$149.00</span>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- STEP 2: Payment -->
+        <div id="insp-form-step-2" class="hidden">
+          <div class="payment-gateway">
+            <div class="payment-header">
+              <div class="payment-lock-icon">🔒</div>
+              <div>
+                <div class="payment-title">Secure Payment</div>
+                <div class="payment-subtitle">Powered by Dip Try Pay (Mock)</div>
+              </div>
+            </div>
+            <div class="payment-amount-display">
+              <span class="payment-amount-label">Amount due</span>
+              <span class="payment-amount-value">$149.00</span>
+            </div>
+            <form id="payment-form" novalidate>
+              <div class="form-group">
+                <label class="form-label">Card Number <span class="required">*</span></label>
+                <input class="form-control" type="text" id="pay-card" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCardNumber(this)" />
+                <span class="form-error">Enter a valid card number</span>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Expiry <span class="required">*</span></label>
+                  <input class="form-control" type="text" id="pay-expiry" placeholder="MM / YY" maxlength="7" oninput="formatExpiry(this)" />
+                  <span class="form-error">Enter a valid expiry</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">CVC <span class="required">*</span></label>
+                  <input class="form-control" type="text" id="pay-cvc" placeholder="•••" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'')" />
+                  <span class="form-error">Required</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Cardholder Name <span class="required">*</span></label>
+                <input class="form-control" type="text" id="pay-name" placeholder="Name as it appears on card" />
+                <span class="form-error">Required</span>
+              </div>
+              <div class="payment-cards-row">
+                <span class="payment-card-icon">💳 Visa</span>
+                <span class="payment-card-icon">💳 Mastercard</span>
+                <span class="payment-card-icon">💳 Amex</span>
+              </div>
+              <div class="payment-test-banner">
+                🧪 Test Mode — use card <strong>4242 4242 4242 4242</strong>, any future date, any CVC
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- STEP 3: Confirmation -->
+        <div id="insp-form-step-3" class="hidden">
+          <div class="booking-confirmed">
+            <div class="booking-confirmed-icon">✅</div>
+            <h3 class="booking-confirmed-title">Booking Confirmed!</h3>
+            <p class="booking-confirmed-sub">Your inspection has been booked and payment processed successfully.</p>
+            <div class="booking-confirmed-details" id="insp-confirmed-details"></div>
+            <p class="text-sm text-muted text-center mt-4">A confirmation email has been sent to your address. A mechanic will be assigned shortly.</p>
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer" id="insp-modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('inspection-modal')" id="insp-cancel-btn">Cancel</button>
+        <button class="btn btn-primary" onclick="inspectionNextStep()" id="insp-next-btn">Continue to Payment →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- Job Detail Modal ---- -->
+  <div class="modal-backdrop" id="job-detail-modal">
+    <div class="modal" style="max-width: 680px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="job-detail-title">Job Details</h2>
+        <button class="modal-close" onclick="closeModal('job-detail-modal')">✕</button>
+      </div>
+      <div class="modal-body" id="job-detail-body">
+        <!-- populated by JS -->
+      </div>
+      <div class="modal-footer" id="job-detail-footer"></div>
+    </div>
+  </div>
+
+  <!-- ---- New Request Menu Modal ---- -->
+  <div class="modal-backdrop" id="new-request-modal">
+    <div class="modal" style="max-width: 420px;">
+      <div class="modal-header">
+        <h2 class="modal-title">What do you need?</h2>
+        <button class="modal-close" onclick="closeModal('new-request-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="new-request-options">
+          <button class="new-request-option" onclick="closeModal('new-request-modal'); setTimeout(openBodyRepairForm, 200)">
+            <span class="new-request-icon">🚘</span>
+            <div>
+              <div class="new-request-title">Body Repair</div>
+              <div class="new-request-desc">Dents, scratches, resprays</div>
+            </div>
+            <span>→</span>
+          </button>
+          <button class="new-request-option" onclick="closeModal('new-request-modal'); setTimeout(openMechRepairForm, 200)">
+            <span class="new-request-icon">🔩</span>
+            <div>
+              <div class="new-request-title">Mechanical Diagnostic</div>
+              <div class="new-request-desc">Engine, OBD2, electrical</div>
+            </div>
+            <span>→</span>
+          </button>
+          <button class="new-request-option" onclick="closeModal('new-request-modal'); setTimeout(openInspectionForm, 200)">
+            <span class="new-request-icon">🔍</span>
+            <div>
+              <div class="new-request-title">Used Car Inspection</div>
+              <div class="new-request-desc">Pre-purchase 20-point check</div>
+            </div>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/uploads.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+</html>

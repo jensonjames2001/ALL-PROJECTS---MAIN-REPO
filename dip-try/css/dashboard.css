@@ -1,0 +1,599 @@
+/* ============================================================
+   DIP TRY — Dashboard Shared Styles
+   ============================================================ */
+
+@import 'variables.css';
+
+/* === Section subheader === */
+.section-subheader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-4);
+}
+.section-subheader h2 {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+}
+
+/* === Quick Service Cards === */
+.quick-service-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.quick-service-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-xl);
+  padding: var(--sp-5);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  cursor: pointer;
+  transition: all var(--ease-base);
+  box-shadow: var(--shadow-xs);
+  text-align: left;
+  width: 100%;
+}
+.quick-service-card:hover {
+  transform: translateX(4px);
+  border-color: var(--clr-primary);
+  box-shadow: var(--shadow-md);
+}
+.quick-service-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+.quick-service-title {
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-base);
+}
+.quick-service-desc {
+  font-size: var(--fs-sm);
+  color: var(--clr-text-muted);
+  margin-top: 2px;
+}
+.quick-service-card > div { flex: 1; }
+.quick-service-arrow {
+  color: var(--clr-text-muted);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  transition: transform var(--ease-fast);
+}
+.quick-service-card:hover .quick-service-arrow { transform: translateX(4px); color: var(--clr-primary); }
+
+/* === Recent Activity List === */
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  border-radius: var(--radius-lg);
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  margin-bottom: var(--sp-3);
+  cursor: pointer;
+  transition: all var(--ease-fast);
+}
+.activity-item:hover { border-color: var(--clr-primary); transform: translateX(2px); }
+.activity-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--clr-surface-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.activity-body { flex: 1; min-width: 0; }
+.activity-title {
+  font-weight: var(--fw-semi);
+  font-size: var(--fs-sm);
+  margin-bottom: 2px;
+}
+.activity-meta {
+  font-size: var(--fs-xs);
+  color: var(--clr-text-muted);
+  display: flex;
+  gap: var(--sp-3);
+}
+.activity-time {
+  font-size: var(--fs-xs);
+  color: var(--clr-text-muted);
+  white-space: nowrap;
+}
+
+/* === Job Cards === */
+.jobs-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+/* Urgency select */
+.urgency-select {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.urgency-btn {
+  flex: 1;
+  min-width: 100px;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  background: var(--clr-surface);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semi);
+  cursor: pointer;
+  transition: all var(--ease-fast);
+  text-align: center;
+}
+.urgency-btn:hover { border-color: var(--clr-accent); }
+.urgency-btn.active { background: var(--clr-primary); border-color: var(--clr-primary); color: #fff; }
+
+/* === Inspection Price Summary === */
+.insp-price-summary {
+  background: var(--clr-surface-2);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4);
+  margin-top: var(--sp-6);
+}
+.insp-price-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-sm);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--clr-border);
+  color: var(--clr-text-muted);
+}
+.insp-price-row:last-child { border-bottom: none; }
+.insp-price-row.total {
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-base);
+  color: var(--clr-text);
+  border-top: 2px solid var(--clr-border);
+  padding-top: var(--sp-3);
+  margin-top: var(--sp-1);
+}
+
+/* === Payment Gateway === */
+.payment-gateway {
+  padding: var(--sp-4) 0;
+}
+.payment-header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-6);
+  padding-bottom: var(--sp-4);
+  border-bottom: 1px solid var(--clr-border);
+}
+.payment-lock-icon { font-size: 1.5rem; }
+.payment-title {
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-base);
+}
+.payment-subtitle { font-size: var(--fs-xs); color: var(--clr-text-muted); }
+.payment-amount-display {
+  background: linear-gradient(135deg, var(--clr-secondary), var(--clr-accent));
+  border-radius: var(--radius-xl);
+  padding: var(--sp-6);
+  text-align: center;
+  color: #fff;
+  margin-bottom: var(--sp-6);
+}
+.payment-amount-label { font-size: var(--fs-sm); opacity: .75; display: block; margin-bottom: var(--sp-2); }
+.payment-amount-value { font-size: var(--fs-3xl); font-weight: var(--fw-black); }
+.payment-cards-row {
+  display: flex;
+  gap: var(--sp-3);
+  margin: var(--sp-4) 0;
+  font-size: var(--fs-xs);
+  color: var(--clr-text-muted);
+}
+.payment-test-banner {
+  background: var(--clr-warning-bg);
+  border: 1px solid var(--clr-warning);
+  border-radius: var(--radius-md);
+  padding: var(--sp-3);
+  font-size: var(--fs-xs);
+  color: #856404;
+}
+
+/* === Booking Confirmed === */
+.booking-confirmed {
+  text-align: center;
+  padding: var(--sp-8) var(--sp-4);
+}
+.booking-confirmed-icon {
+  font-size: 4rem;
+  margin-bottom: var(--sp-4);
+  animation: bounceIn .5s var(--ease-spring);
+}
+.booking-confirmed-title {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-black);
+  margin-bottom: var(--sp-3);
+}
+.booking-confirmed-sub {
+  color: var(--clr-text-muted);
+  font-size: var(--fs-base);
+  margin-bottom: var(--sp-6);
+}
+.booking-confirmed-details {
+  background: var(--clr-surface-2);
+  border-radius: var(--radius-xl);
+  padding: var(--sp-5);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.confirmed-detail-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-sm);
+  gap: var(--sp-4);
+}
+.confirmed-detail-row span:first-child { color: var(--clr-text-muted); }
+.confirmed-detail-row span:last-child  { font-weight: var(--fw-semi); text-align: right; }
+
+@keyframes bounceIn {
+  0%   { transform: scale(0); }
+  60%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* === New Request Options === */
+.new-request-options { display: flex; flex-direction: column; gap: var(--sp-3); }
+.new-request-option {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--clr-surface-2);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: all var(--ease-base);
+  text-align: left;
+  width: 100%;
+}
+.new-request-option:hover { border-color: var(--clr-primary); background: var(--clr-surface); transform: translateX(4px); }
+.new-request-icon { font-size: 1.8rem; flex-shrink: 0; }
+.new-request-title { font-weight: var(--fw-bold); font-size: var(--fs-sm); }
+.new-request-desc  { font-size: var(--fs-xs); color: var(--clr-text-muted); }
+.new-request-option > div { flex: 1; }
+
+/* === Job Detail Modal Content === */
+.job-detail-section {
+  margin-bottom: var(--sp-6);
+}
+.job-detail-section-title {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--clr-text-muted);
+  margin-bottom: var(--sp-3);
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--clr-border);
+}
+.job-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+}
+@media (max-width: 480px) {
+  .job-detail-grid { grid-template-columns: 1fr; }
+}
+.job-detail-field { font-size: var(--fs-sm); }
+.job-detail-field-label { color: var(--clr-text-muted); margin-bottom: 2px; font-size: var(--fs-xs); }
+.job-detail-field-value { font-weight: var(--fw-semi); }
+
+.estimate-card {
+  background: var(--clr-surface-2);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4);
+  margin-bottom: var(--sp-3);
+}
+.estimate-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-3);
+  gap: var(--sp-3);
+}
+.estimate-mechanic { font-weight: var(--fw-bold); font-size: var(--fs-sm); }
+.estimate-price-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-sm);
+  margin-bottom: var(--sp-1);
+  color: var(--clr-text-muted);
+}
+.estimate-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-base);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--clr-border);
+  margin-top: var(--sp-2);
+}
+.estimate-actions { display: flex; gap: var(--sp-2); margin-top: var(--sp-3); }
+
+/* OBD2 codes */
+.obd-codes { display: flex; flex-direction: column; gap: var(--sp-2); }
+.obd-code-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  background: var(--clr-surface-2);
+  padding: var(--sp-3);
+  border-radius: var(--radius-md);
+  border-left: 4px solid;
+}
+.obd-code-item.high    { border-color: var(--clr-danger); }
+.obd-code-item.moderate { border-color: var(--clr-warning); }
+.obd-code-item.low     { border-color: var(--clr-success); }
+.obd-code-num { font-family: var(--font-mono); font-weight: var(--fw-bold); font-size: var(--fs-sm); flex-shrink: 0; }
+.obd-code-desc { font-size: var(--fs-sm); color: var(--clr-text-muted); }
+
+/* Inspection report condition grid */
+.condition-report-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+}
+@media (max-width: 480px) {
+  .condition-report-grid { grid-template-columns: 1fr; }
+}
+.condition-report-item {
+  background: var(--clr-surface-2);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4);
+  border: 1px solid var(--clr-border);
+}
+.condition-report-label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--clr-text-muted);
+  margin-bottom: var(--sp-2);
+}
+.condition-report-stars {
+  font-size: 1rem;
+  color: var(--clr-star-filled);
+  margin-bottom: var(--sp-1);
+}
+.condition-report-note { font-size: var(--fs-xs); color: var(--clr-text-muted); }
+
+/* Photo gallery */
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+.photo-gallery-item {
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  background: var(--clr-surface-3);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--ease-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-2xl);
+}
+.photo-gallery-item:hover { transform: scale(1.05); }
+.photo-gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+/* === Profile layout === */
+.profile-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-6);
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .profile-layout { grid-template-columns: 1fr; }
+}
+.profile-info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--clr-border);
+  font-size: var(--fs-sm);
+  gap: var(--sp-4);
+}
+.profile-info-row:last-child { border-bottom: none; }
+.profile-info-row span:first-child { color: var(--clr-text-muted); }
+.profile-info-row span:last-child  { font-weight: var(--fw-semi); text-align: right; }
+
+/* === Notifications === */
+.notif-item {
+  display: flex;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  border-radius: var(--radius-lg);
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  margin-bottom: var(--sp-3);
+  cursor: pointer;
+  transition: all var(--ease-fast);
+}
+.notif-item.unread {
+  border-color: var(--clr-primary);
+  background: rgba(230,57,70,.03);
+}
+.notif-item:hover { transform: translateX(2px); }
+.notif-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--clr-primary);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.notif-item:not(.unread) .notif-dot { background: var(--clr-surface-3); }
+.notif-body { flex: 1; }
+.notif-title { font-weight: var(--fw-semi); font-size: var(--fs-sm); margin-bottom: 2px; }
+.notif-text  { font-size: var(--fs-xs); color: var(--clr-text-muted); }
+.notif-time  { font-size: var(--fs-xs); color: var(--clr-text-muted); white-space: nowrap; flex-shrink: 0; }
+
+/* === Mechanic Queue === */
+.queue-filters {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-5);
+}
+.queue-filter-btn {
+  padding: var(--sp-2) var(--sp-4);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-full);
+  background: var(--clr-surface);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semi);
+  cursor: pointer;
+  transition: all var(--ease-fast);
+  color: var(--clr-text-muted);
+}
+.queue-filter-btn:hover { border-color: var(--clr-accent); color: var(--clr-text); }
+.queue-filter-btn.active { background: var(--clr-primary); border-color: var(--clr-primary); color: #fff; }
+
+/* === Inspection rating template === */
+.insp-template-section {
+  margin-bottom: var(--sp-8);
+}
+.insp-template-section-title {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--clr-text-muted);
+  margin-bottom: var(--sp-4);
+  padding-bottom: var(--sp-2);
+  border-bottom: 2px solid var(--clr-border);
+}
+.insp-template-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 2fr;
+  gap: var(--sp-3);
+  align-items: center;
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--clr-border);
+}
+@media (max-width: 640px) {
+  .insp-template-row {
+    grid-template-columns: 1fr;
+    gap: var(--sp-2);
+    padding: var(--sp-4) 0;
+  }
+}
+.insp-template-row:last-child { border-bottom: none; }
+.insp-template-item-label {
+  font-weight: var(--fw-semi);
+  font-size: var(--fs-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.insp-template-item-icon { font-size: 1.1rem; }
+
+/* Mechanic stats */
+.mechanic-stats-bar {
+  display: flex;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-xl);
+  padding: var(--sp-5);
+  margin-bottom: var(--sp-6);
+}
+.mech-stat {
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+}
+.mech-stat-value {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-black);
+}
+.mech-stat-label {
+  font-size: var(--fs-xs);
+  color: var(--clr-text-muted);
+  margin-top: 2px;
+}
+
+/* Estimate form inside mechanic view */
+.estimate-form-wrap {
+  background: var(--clr-surface-2);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-xl);
+  padding: var(--sp-6);
+  margin-top: var(--sp-6);
+}
+.estimate-form-title {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--sp-5);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* Cost breakdown inputs */
+.cost-breakdown {
+  background: var(--clr-surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--clr-border);
+  margin-bottom: var(--sp-4);
+}
+.cost-breakdown-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--clr-border);
+  align-items: center;
+}
+.cost-breakdown-row:last-child { border-bottom: none; }
+.cost-breakdown-label { font-size: var(--fs-sm); font-weight: var(--fw-medium); }
+
+/* Overall rating badge on inspection */
+.overall-rating-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  background: linear-gradient(135deg, var(--clr-secondary), var(--clr-accent));
+  color: #fff;
+  border-radius: var(--radius-xl);
+  padding: var(--sp-5);
+  margin-bottom: var(--sp-5);
+}
+.overall-rating-score {
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-black);
+  line-height: 1;
+}
+.overall-rating-stars { font-size: 1.2rem; }
+.overall-rating-label { font-size: var(--fs-sm); opacity: .8; }
