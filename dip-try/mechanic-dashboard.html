@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dip Try — Mechanic Portal</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <div id="toast-container" aria-live="polite"></div>
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+  <div class="app-shell">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <a class="sidebar-logo" href="index.html">
+        <div class="sidebar-logo-mark">D</div>
+        <span class="sidebar-logo-text">Dip<span>Try</span></span>
+      </a>
+      <div class="sidebar-user">
+        <div class="sidebar-user-info">
+          <div class="sidebar-avatar" id="sidebar-avatar">M</div>
+          <div>
+            <div class="sidebar-user-name" id="sidebar-user-name">Loading…</div>
+            <div class="sidebar-user-role" id="sidebar-user-role">Mechanic</div>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Dashboard</span>
+        <button class="sidebar-nav-item active" data-section="overview" onclick="navigateTo('overview',this)">
+          <span class="sidebar-nav-icon">🏠</span> Overview
+        </button>
+        <span class="sidebar-section-label">Job Queue</span>
+        <button class="sidebar-nav-item" data-section="body-queue" onclick="navigateTo('body-queue',this)">
+          <span class="sidebar-nav-icon">🚘</span> Body Repairs
+          <span class="sidebar-nav-badge hidden" id="badge-body-q">0</span>
+        </button>
+        <button class="sidebar-nav-item" data-section="mech-queue" onclick="navigateTo('mech-queue',this)">
+          <span class="sidebar-nav-icon">🔩</span> Diagnostics
+          <span class="sidebar-nav-badge hidden" id="badge-mech-q">0</span>
+        </button>
+        <button class="sidebar-nav-item" data-section="insp-queue" onclick="navigateTo('insp-queue',this)">
+          <span class="sidebar-nav-icon">🔍</span> Inspections
+          <span class="sidebar-nav-badge hidden" id="badge-insp-q">0</span>
+        </button>
+        <span class="sidebar-section-label">Account</span>
+        <button class="sidebar-nav-item" data-section="profile" onclick="navigateTo('profile',this)">
+          <span class="sidebar-nav-icon">👤</span> My Profile
+        </button>
+        <button class="sidebar-nav-item" data-section="notifications" onclick="navigateTo('notifications',this)">
+          <span class="sidebar-nav-icon">🔔</span> Notifications
+          <span class="sidebar-nav-badge hidden" id="badge-notif">0</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="sidebar-nav-item" onclick="logout()">
+          <span class="sidebar-nav-icon">🚪</span> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+      <button class="topbar-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-title" id="topbar-title">Overview</div>
+      <div class="topbar-search hide-mobile">
+        <span class="topbar-search-icon">🔍</span>
+        <input type="search" placeholder="Search jobs…" />
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" onclick="navigateTo('notifications')" title="Notifications">
+          🔔 <span class="topbar-badge hidden" id="topbar-notif-badge">0</span>
+        </button>
+        <button class="topbar-btn" onclick="navigateTo('profile')" title="Profile">👤</button>
+      </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content" id="main-content">
+
+      <!-- ==================== OVERVIEW ==================== -->
+      <section class="page-section active" id="section-overview">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header-title" id="greeting-title">Welcome back! 👋</h1>
+            <p class="page-header-subtitle">Here's your job board for today.</p>
+          </div>
+        </div>
+
+        <div class="mechanic-stats-bar">
+          <div class="mech-stat">
+            <div class="mech-stat-value" id="stat-rating">—</div>
+            <div class="mech-stat-label">Rating ★</div>
+          </div>
+          <div class="mech-stat">
+            <div class="mech-stat-value" id="stat-jobs-done">0</div>
+            <div class="mech-stat-label">Jobs Completed</div>
+          </div>
+          <div class="mech-stat">
+            <div class="mech-stat-value" id="stat-open-jobs">0</div>
+            <div class="mech-stat-label">Open Jobs</div>
+          </div>
+          <div class="mech-stat">
+            <div class="mech-stat-value" id="stat-pending-est">0</div>
+            <div class="mech-stat-label">Pending Estimates</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card" onclick="navigateTo('body-queue')" style="cursor:pointer">
+            <div class="stat-icon red">🚘</div>
+            <div class="stat-body">
+              <div class="stat-value" id="stat-body-open">0</div>
+              <div class="stat-label">Body Repair Jobs</div>
+            </div>
+          </div>
+          <div class="stat-card" onclick="navigateTo('mech-queue')" style="cursor:pointer">
+            <div class="stat-icon blue">🔩</div>
+            <div class="stat-body">
+              <div class="stat-value" id="stat-mech-open">0</div>
+              <div class="stat-label">Diagnostic Jobs</div>
+            </div>
+          </div>
+          <div class="stat-card" onclick="navigateTo('insp-queue')" style="cursor:pointer">
+            <div class="stat-icon green">🔍</div>
+            <div class="stat-body">
+              <div class="stat-value" id="stat-insp-open">0</div>
+              <div class="stat-label">Inspection Jobs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-subheader mt-8"><h2>Available Jobs</h2></div>
+        <div id="overview-jobs-list"></div>
+      </section>
+
+      <!-- ==================== BODY QUEUE ==================== -->
+      <section class="page-section" id="section-body-queue">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header-title">Body Repair Queue</h1>
+            <p class="page-header-subtitle">Review damage photos and submit estimates.</p>
+          </div>
+        </div>
+        <div class="queue-filters">
+          <button class="queue-filter-btn active" onclick="filterBodyQueue('all',this)">All</button>
+          <button class="queue-filter-btn" onclick="filterBodyQueue('pending',this)">Pending</button>
+          <button class="queue-filter-btn" onclick="filterBodyQueue('estimated',this)">Estimated</button>
+          <button class="queue-filter-btn" onclick="filterBodyQueue('in_progress',this)">In Progress</button>
+        </div>
+        <div id="body-queue-list"></div>
+      </section>
+
+      <!-- ==================== MECH QUEUE ==================== -->
+      <section class="page-section" id="section-mech-queue">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header-title">Diagnostic Queue</h1>
+            <p class="page-header-subtitle">Submit OBD2 diagnostic reports and repair estimates.</p>
+          </div>
+        </div>
+        <div class="queue-filters">
+          <button class="queue-filter-btn active" onclick="filterMechQueue('all',this)">All</button>
+          <button class="queue-filter-btn" onclick="filterMechQueue('pending',this)">Pending</button>
+          <button class="queue-filter-btn" onclick="filterMechQueue('diagnosed',this)">Diagnosed</button>
+        </div>
+        <div id="mech-queue-list"></div>
+      </section>
+
+      <!-- ==================== INSPECTION QUEUE ==================== -->
+      <section class="page-section" id="section-insp-queue">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header-title">Inspection Jobs</h1>
+            <p class="page-header-subtitle">Complete assigned used car inspections.</p>
+          </div>
+        </div>
+        <div class="queue-filters">
+          <button class="queue-filter-btn active" onclick="filterInspQueue('all',this)">All</button>
+          <button class="queue-filter-btn" onclick="filterInspQueue('confirmed',this)">Assigned</button>
+          <button class="queue-filter-btn" onclick="filterInspQueue('completed',this)">Completed</button>
+        </div>
+        <div id="insp-queue-list"></div>
+      </section>
+
+      <!-- ==================== PROFILE ==================== -->
+      <section class="page-section" id="section-profile">
+        <div class="page-header"><h1 class="page-header-title">My Profile</h1></div>
+        <div class="profile-layout">
+          <div class="card">
+            <div class="card-header"><h2 class="text-lg font-bold">Professional Information</h2></div>
+            <div class="card-body" id="profile-info-display"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2 class="text-lg font-bold">Performance</h2></div>
+            <div class="card-body" id="profile-stats-display"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== NOTIFICATIONS ==================== -->
+      <section class="page-section" id="section-notifications">
+        <div class="page-header">
+          <h1 class="page-header-title">Notifications</h1>
+          <button class="btn btn-ghost btn-sm" onclick="markAllNotifRead()">Mark all read</button>
+        </div>
+        <div id="notifications-list"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===== MOBILE BOTTOM NAV ===== -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="bottom-nav-item active" data-section="overview" onclick="navigateTo('overview',this)">
+        <span class="bottom-nav-icon">🏠</span> Home
+      </button>
+      <button class="bottom-nav-item" data-section="body-queue" onclick="navigateTo('body-queue',this)">
+        <span class="bottom-nav-icon">🚘</span> Body
+      </button>
+      <button class="bottom-nav-item" data-section="mech-queue" onclick="navigateTo('mech-queue',this)">
+        <span class="bottom-nav-icon">🔩</span> Diag
+      </button>
+      <button class="bottom-nav-item" data-section="insp-queue" onclick="navigateTo('insp-queue',this)">
+        <span class="bottom-nav-icon">🔍</span> Inspect
+      </button>
+      <button class="bottom-nav-item" data-section="notifications" onclick="navigateTo('notifications',this)">
+        <span class="bottom-nav-icon">🔔</span> Alerts
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================
+       MODALS
+       =================================================== -->
+
+  <!-- ---- Body Estimate Modal ---- -->
+  <div class="modal-backdrop" id="body-estimate-modal">
+    <div class="modal" style="max-width:660px;">
+      <div class="modal-header">
+        <h2 class="modal-title">🚘 Submit Body Repair Estimate</h2>
+        <button class="modal-close" onclick="closeModal('body-estimate-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="body-estimate-job-summary" class="job-detail-section"></div>
+        <input type="hidden" id="be-job-id" />
+        <form id="body-estimate-form" novalidate>
+          <div class="estimate-form-wrap">
+            <div class="estimate-form-title">💰 Cost Breakdown</div>
+            <div class="cost-breakdown">
+              <div class="cost-breakdown-row">
+                <div class="cost-breakdown-label">Parts Cost ($)</div>
+                <input class="form-control" type="number" id="be-parts" placeholder="0.00" min="0" oninput="updateEstimateTotal()" />
+              </div>
+              <div class="cost-breakdown-row">
+                <div class="cost-breakdown-label">Labour Cost ($)</div>
+                <input class="form-control" type="number" id="be-labor" placeholder="0.00" min="0" oninput="updateEstimateTotal()" />
+              </div>
+              <div class="cost-breakdown-row">
+                <div class="cost-breakdown-label">Paint & Materials ($)</div>
+                <input class="form-control" type="number" id="be-paint" placeholder="0.00" min="0" oninput="updateEstimateTotal()" />
+              </div>
+              <div class="cost-breakdown-row" style="background:var(--clr-surface-2);">
+                <div class="cost-breakdown-label font-bold">Total Estimate</div>
+                <div id="be-total-display" style="font-weight:700;font-size:1.1rem;color:var(--clr-primary);">$0.00</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Estimated Timeline <span class="required">*</span></label>
+              <select class="form-control" id="be-timeline">
+                <option value="">Select timeline…</option>
+                <option>Same day</option>
+                <option>1-2 days</option>
+                <option>3-4 days</option>
+                <option>1 week</option>
+                <option>2 weeks</option>
+                <option>3+ weeks</option>
+              </select>
+              <span class="form-error">Required</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Work Description / Notes <span class="required">*</span></label>
+              <textarea class="form-control" id="be-notes" rows="4" placeholder="Describe the repair work, parts needed, methodology…"></textarea>
+              <span class="form-error">Required</span>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('body-estimate-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="submitBodyEstimate()">Submit Estimate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- Diagnostic Report Modal ---- -->
+  <div class="modal-backdrop" id="diag-report-modal">
+    <div class="modal" style="max-width:700px;">
+      <div class="modal-header">
+        <h2 class="modal-title">🔩 Submit Diagnostic Report</h2>
+        <button class="modal-close" onclick="closeModal('diag-report-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="diag-job-summary" class="job-detail-section"></div>
+        <input type="hidden" id="dr-job-id" />
+        <form id="diag-report-form" novalidate>
+          <div class="form-group">
+            <label class="form-label">Fault Findings <span class="required">*</span></label>
+            <textarea class="form-control" id="dr-findings" rows="4" placeholder="Describe all fault findings in detail — what was wrong, root cause, severity…"></textarea>
+            <span class="form-error">Required</span>
+          </div>
+
+          <!-- OBD2 codes builder -->
+          <div class="form-group">
+            <label class="form-label">OBD2 Error Codes</label>
+            <div id="obd-codes-list"></div>
+            <button type="button" class="btn btn-outline btn-sm mt-2" onclick="addObdCodeRow()">+ Add Code</button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Required Repairs <span class="required">*</span></label>
+            <textarea class="form-control" id="dr-repairs" rows="3" placeholder="List all repairs needed, in order of priority…"></textarea>
+            <span class="form-error">Required</span>
+          </div>
+
+          <div class="estimate-form-wrap">
+            <div class="estimate-form-title">💰 Repair Estimate</div>
+            <div class="cost-breakdown">
+              <div class="cost-breakdown-row">
+                <div class="cost-breakdown-label">Parts Estimate ($)</div>
+                <input class="form-control" type="number" id="dr-parts" placeholder="0.00" min="0" oninput="updateDiagTotal()" />
+              </div>
+              <div class="cost-breakdown-row">
+                <div class="cost-breakdown-label">Labour Estimate ($)</div>
+                <input class="form-control" type="number" id="dr-labor" placeholder="0.00" min="0" oninput="updateDiagTotal()" />
+              </div>
+              <div class="cost-breakdown-row" style="background:var(--clr-surface-2);">
+                <div class="cost-breakdown-label font-bold">Total Estimate</div>
+                <div id="dr-total-display" style="font-weight:700;font-size:1.1rem;color:var(--clr-primary);">$0.00</div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('diag-report-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="submitDiagReport()">Submit Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- Inspection Report Modal ---- -->
+  <div class="modal-backdrop" id="insp-report-modal">
+    <div class="modal" style="max-width:780px;">
+      <div class="modal-header">
+        <h2 class="modal-title">🔍 Complete Inspection Report</h2>
+        <button class="modal-close" onclick="closeModal('insp-report-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="insp-job-summary" class="job-detail-section"></div>
+        <input type="hidden" id="ir-job-id" />
+        <form id="insp-report-form" novalidate>
+
+          <!-- Photo/Video upload -->
+          <div class="insp-template-section">
+            <div class="insp-template-section-title">📷 Photos & Videos</div>
+            <div class="upload-zone" id="ir-upload-zone">
+              <input type="file" id="ir-media" accept="image/*,video/*" multiple />
+              <span class="upload-zone-icon">📷</span>
+              <p class="upload-zone-text">Upload photos and videos of the vehicle</p>
+              <p class="upload-zone-sub">Images & video — up to 50MB each</p>
+            </div>
+            <div class="upload-preview-grid" id="ir-preview-grid"></div>
+          </div>
+
+          <!-- General Opinion -->
+          <div class="insp-template-section">
+            <div class="insp-template-section-title">📝 General Opinion & Fault Summary</div>
+            <div class="form-group">
+              <textarea class="form-control" id="ir-opinion" rows="5" placeholder="Provide a comprehensive summary of the vehicle's overall condition. Include standout positives, key concerns, and your professional recommendation for the buyer…"></textarea>
+              <span class="form-error">Required</span>
+            </div>
+          </div>
+
+          <!-- Overall Rating -->
+          <div class="insp-template-section">
+            <div class="insp-template-section-title">⭐ Overall Condition Rating</div>
+            <div class="flex items-center gap-4 mb-4">
+              <div class="star-rating" id="overall-star-rating">
+                <button type="button" onclick="setOverallRating(1)">★</button>
+                <button type="button" onclick="setOverallRating(2)">★</button>
+                <button type="button" onclick="setOverallRating(3)">★</button>
+                <button type="button" onclick="setOverallRating(4)">★</button>
+                <button type="button" onclick="setOverallRating(5)">★</button>
+              </div>
+              <span id="overall-rating-label" class="text-sm text-muted">Click to rate</span>
+            </div>
+            <input type="hidden" id="ir-overall-rating" value="0" />
+          </div>
+
+          <!-- Condition Rating Template -->
+          <div class="insp-template-section">
+            <div class="insp-template-section-title">🔧 Detailed Condition Checklist</div>
+            <p class="text-sm text-muted mb-4">Rate each component and add notes. All items are required.</p>
+
+            <div id="condition-checklist">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Recommendations -->
+          <div class="insp-template-section">
+            <div class="insp-template-section-title">✅ Recommendations</div>
+            <div class="form-group">
+              <label class="form-label">Immediate Action Items</label>
+              <textarea class="form-control" id="ir-immediate" rows="3" placeholder="List items requiring immediate attention or repair…"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Items to Monitor</label>
+              <textarea class="form-control" id="ir-monitor" rows="3" placeholder="Items that are acceptable now but should be watched…"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Buy Recommendation</label>
+              <div class="condition-select" style="grid-template-columns:repeat(3,1fr);">
+                <button type="button" class="condition-btn good" onclick="setBuyRec(this,'recommended')">✅ Recommended</button>
+                <button type="button" class="condition-btn fair" onclick="setBuyRec(this,'with_caution')">⚠️ With Caution</button>
+                <button type="button" class="condition-btn poor" onclick="setBuyRec(this,'not_recommended')">❌ Not Recommended</button>
+              </div>
+              <input type="hidden" id="ir-buy-rec" value="" />
+            </div>
+          </div>
+
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('insp-report-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="submitInspReport()">Submit Inspection Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- Job View Modal (read-only for mechanic) ---- -->
+  <div class="modal-backdrop" id="job-view-modal">
+    <div class="modal" style="max-width:680px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="job-view-title">Job Details</h2>
+        <button class="modal-close" onclick="closeModal('job-view-modal')">✕</button>
+      </div>
+      <div class="modal-body" id="job-view-body"></div>
+      <div class="modal-footer" id="job-view-footer"></div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/uploads.js"></script>
+  <script src="js/mechanic.js"></script>
+</body>
+</html>
